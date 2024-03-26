@@ -20,3 +20,11 @@ class Song: Identifiable{
         self.notes = notes
     }
 }
+
+
+////Note this is random below
+//extension Song {
+//    static let previewData = [
+//        Song(name: "Wolf Hall", artist: "Hilary Mantel", album: "vintage", albumUrl: URL(string:"https://education-jrp.s3.amazonaws.com/BookImages/Book-WolfHall.jpg")!, notes: "test notes")
+//    ]
+//}

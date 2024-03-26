@@ -34,13 +34,9 @@ struct TabContainer: View {
     }
 }
 
-//#Preview {
-//    let preview = PreviewContainer([.self])
-//    preview.add(items: Book.previewData)
-//    return TabContainer()
-//        .modelContainer (preview.container)
-//}
-
 #Preview {
-    TabContainer()
+    let preview = PreviewContainer([Playlist.self])
+    preview.add(items: Playlist.previewData)
+    return TabContainer()
+        .modelContainer (preview.container)
 }
