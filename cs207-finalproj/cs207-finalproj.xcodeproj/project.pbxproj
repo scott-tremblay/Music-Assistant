@@ -7,6 +7,19 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0FD31F372BB372BC001EF16C /* TextFieldWithLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD31F362BB372BC001EF16C /* TextFieldWithLabel.swift */; };
+		0FD31F392BB37338001EF16C /* Song.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD31F382BB37338001EF16C /* Song.swift */; };
+		0FD31F3B2BB37343001EF16C /* Playlist.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD31F3A2BB37343001EF16C /* Playlist.swift */; };
+		0FD31F3D2BB37361001EF16C /* SongDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD31F3C2BB37361001EF16C /* SongDetail.swift */; };
+		0FD31F402BB3739E001EF16C /* PlaylistDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD31F3F2BB3739E001EF16C /* PlaylistDetail.swift */; };
+		0FD31F422BB373B2001EF16C /* Search.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD31F412BB373B2001EF16C /* Search.swift */; };
+		0FD31F442BB373CD001EF16C /* PlaylistForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD31F432BB373CD001EF16C /* PlaylistForm.swift */; };
+		0FD31F462BB373E1001EF16C /* TabContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD31F452BB373E1001EF16C /* TabContainer.swift */; };
+		0FD31F482BB373FC001EF16C /* PlaylistAdd.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD31F472BB373FC001EF16C /* PlaylistAdd.swift */; };
+		0FD31F4A2BB37412001EF16C /* Favorites.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD31F492BB37412001EF16C /* Favorites.swift */; };
+		0FD31F4C2BB3742F001EF16C /* WhatsHotNew.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD31F4B2BB3742F001EF16C /* WhatsHotNew.swift */; };
+		0FD31F4E2BB37441001EF16C /* YouMightLike.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD31F4D2BB37441001EF16C /* YouMightLike.swift */; };
+		0FD31F502BB3745A001EF16C /* ListenAgain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD31F4F2BB3745A001EF16C /* ListenAgain.swift */; };
 		113978A32BADC764003639B7 /* cs207_finalprojApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113978A22BADC764003639B7 /* cs207_finalprojApp.swift */; };
 		113978A52BADC764003639B7 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113978A42BADC764003639B7 /* ContentView.swift */; };
 		113978A72BADC765003639B7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 113978A62BADC765003639B7 /* Assets.xcassets */; };
@@ -14,6 +27,19 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0FD31F362BB372BC001EF16C /* TextFieldWithLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextFieldWithLabel.swift; sourceTree = "<group>"; };
+		0FD31F382BB37338001EF16C /* Song.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Song.swift; sourceTree = "<group>"; };
+		0FD31F3A2BB37343001EF16C /* Playlist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Playlist.swift; sourceTree = "<group>"; };
+		0FD31F3C2BB37361001EF16C /* SongDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongDetail.swift; sourceTree = "<group>"; };
+		0FD31F3F2BB3739E001EF16C /* PlaylistDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaylistDetail.swift; sourceTree = "<group>"; };
+		0FD31F412BB373B2001EF16C /* Search.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Search.swift; sourceTree = "<group>"; };
+		0FD31F432BB373CD001EF16C /* PlaylistForm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaylistForm.swift; sourceTree = "<group>"; };
+		0FD31F452BB373E1001EF16C /* TabContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabContainer.swift; sourceTree = "<group>"; };
+		0FD31F472BB373FC001EF16C /* PlaylistAdd.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaylistAdd.swift; sourceTree = "<group>"; };
+		0FD31F492BB37412001EF16C /* Favorites.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Favorites.swift; sourceTree = "<group>"; };
+		0FD31F4B2BB3742F001EF16C /* WhatsHotNew.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatsHotNew.swift; sourceTree = "<group>"; };
+		0FD31F4D2BB37441001EF16C /* YouMightLike.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YouMightLike.swift; sourceTree = "<group>"; };
+		0FD31F4F2BB3745A001EF16C /* ListenAgain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListenAgain.swift; sourceTree = "<group>"; };
 		1139789F2BADC764003639B7 /* cs207-finalproj.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "cs207-finalproj.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		113978A22BADC764003639B7 /* cs207_finalprojApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = cs207_finalprojApp.swift; sourceTree = "<group>"; };
 		113978A42BADC764003639B7 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -32,6 +58,40 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		0FD31F332BB37271001EF16C /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				0FD31F382BB37338001EF16C /* Song.swift */,
+				0FD31F3A2BB37343001EF16C /* Playlist.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		0FD31F342BB37281001EF16C /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				0FD31F3C2BB37361001EF16C /* SongDetail.swift */,
+				0FD31F3F2BB3739E001EF16C /* PlaylistDetail.swift */,
+				0FD31F412BB373B2001EF16C /* Search.swift */,
+				0FD31F432BB373CD001EF16C /* PlaylistForm.swift */,
+				0FD31F452BB373E1001EF16C /* TabContainer.swift */,
+				0FD31F472BB373FC001EF16C /* PlaylistAdd.swift */,
+				0FD31F492BB37412001EF16C /* Favorites.swift */,
+				0FD31F4B2BB3742F001EF16C /* WhatsHotNew.swift */,
+				0FD31F4D2BB37441001EF16C /* YouMightLike.swift */,
+				0FD31F4F2BB3745A001EF16C /* ListenAgain.swift */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		0FD31F352BB3728A001EF16C /* Widgets */ = {
+			isa = PBXGroup;
+			children = (
+				0FD31F362BB372BC001EF16C /* TextFieldWithLabel.swift */,
+			);
+			path = Widgets;
+			sourceTree = "<group>";
+		};
 		113978962BADC764003639B7 = {
 			isa = PBXGroup;
 			children = (
@@ -51,6 +111,9 @@
 		113978A12BADC764003639B7 /* cs207-finalproj */ = {
 			isa = PBXGroup;
 			children = (
+				0FD31F352BB3728A001EF16C /* Widgets */,
+				0FD31F342BB37281001EF16C /* Features */,
+				0FD31F332BB37271001EF16C /* Models */,
 				113978A22BADC764003639B7 /* cs207_finalprojApp.swift */,
 				113978A42BADC764003639B7 /* ContentView.swift */,
 				113978A62BADC765003639B7 /* Assets.xcassets */,
@@ -137,8 +200,21 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0FD31F402BB3739E001EF16C /* PlaylistDetail.swift in Sources */,
+				0FD31F392BB37338001EF16C /* Song.swift in Sources */,
+				0FD31F3D2BB37361001EF16C /* SongDetail.swift in Sources */,
 				113978A52BADC764003639B7 /* ContentView.swift in Sources */,
 				113978A32BADC764003639B7 /* cs207_finalprojApp.swift in Sources */,
+				0FD31F462BB373E1001EF16C /* TabContainer.swift in Sources */,
+				0FD31F4E2BB37441001EF16C /* YouMightLike.swift in Sources */,
+				0FD31F422BB373B2001EF16C /* Search.swift in Sources */,
+				0FD31F372BB372BC001EF16C /* TextFieldWithLabel.swift in Sources */,
+				0FD31F4C2BB3742F001EF16C /* WhatsHotNew.swift in Sources */,
+				0FD31F482BB373FC001EF16C /* PlaylistAdd.swift in Sources */,
+				0FD31F502BB3745A001EF16C /* ListenAgain.swift in Sources */,
+				0FD31F4A2BB37412001EF16C /* Favorites.swift in Sources */,
+				0FD31F3B2BB37343001EF16C /* Playlist.swift in Sources */,
+				0FD31F442BB373CD001EF16C /* PlaylistForm.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
