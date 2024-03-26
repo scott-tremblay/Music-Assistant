@@ -11,7 +11,8 @@ import SwiftUI
 struct cs207_finalprojApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            TabContainer()
+                .modelContainer(for: Song.self)
         }
     }
 }
