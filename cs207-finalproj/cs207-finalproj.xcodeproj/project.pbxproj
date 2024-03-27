@@ -28,6 +28,7 @@
 		113978C92BB4942E003639B7 /* APIError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113978C82BB4942E003639B7 /* APIError.swift */; };
 		113978CC2BB49635003639B7 /* SongLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113978CB2BB49635003639B7 /* SongLoader.swift */; };
 		113978CE2BB49642003639B7 /* AuthorizationLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113978CD2BB49642003639B7 /* AuthorizationLoader.swift */; };
+		113978D02BB49DAA003639B7 /* ArtistLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113978CF2BB49DAA003639B7 /* ArtistLoader.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -53,6 +54,7 @@
 		113978C82BB4942E003639B7 /* APIError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIError.swift; sourceTree = "<group>"; };
 		113978CB2BB49635003639B7 /* SongLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongLoader.swift; sourceTree = "<group>"; };
 		113978CD2BB49642003639B7 /* AuthorizationLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthorizationLoader.swift; sourceTree = "<group>"; };
+		113978CF2BB49DAA003639B7 /* ArtistLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtistLoader.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -162,6 +164,7 @@
 			children = (
 				113978CB2BB49635003639B7 /* SongLoader.swift */,
 				113978CD2BB49642003639B7 /* AuthorizationLoader.swift */,
+				113978CF2BB49DAA003639B7 /* ArtistLoader.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -255,6 +258,7 @@
 				0FD31F3B2BB37343001EF16C /* Playlist.swift in Sources */,
 				0FD31F442BB373CD001EF16C /* PlaylistForm.swift in Sources */,
 				113978C92BB4942E003639B7 /* APIError.swift in Sources */,
+				113978D02BB49DAA003639B7 /* ArtistLoader.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

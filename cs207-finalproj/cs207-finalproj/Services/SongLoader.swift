@@ -24,7 +24,7 @@ class SongLoader {
     func loadSong(name: String) async {
         self.state = .loading
         do {
-            let song = try await apiClient.fetchSong(name: name)
+            let song = try await apiClient.fetchSong(songName: name)
             self.state = .success(data: song)
         } catch {
             self.state = .failed(error: error)

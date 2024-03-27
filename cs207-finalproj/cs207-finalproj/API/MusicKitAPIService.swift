@@ -16,9 +16,18 @@ struct MusicKitAPIService: APIClient {
         return status
     }
     
-    func fetchSong(name: String) async throws -> MusicCatalogSearchResponse {
-        var request = MusicCatalogSearchRequest(term: name,
+    func fetchSong(songName: String) async throws -> MusicCatalogSearchResponse {
+        var request = MusicCatalogSearchRequest(term: songName,
                                                 types: [MusicKit.Song.self])
+        request.includeTopResults = true
+        request.limit = 10
+        
+        return try await request.response()
+    }
+    
+    func fetchArtist(artistName: String) async throws -> MusicCatalogSearchResponse {
+        var request = MusicCatalogSearchRequest(term: artistName,
+                                               types: [Artist.self])
         request.includeTopResults = true
         request.limit = 10
         
