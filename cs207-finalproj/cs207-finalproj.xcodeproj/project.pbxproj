@@ -24,6 +24,11 @@
 		113978A52BADC764003639B7 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113978A42BADC764003639B7 /* ContentView.swift */; };
 		113978A72BADC765003639B7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 113978A62BADC765003639B7 /* Assets.xcassets */; };
 		113978AA2BADC765003639B7 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 113978A92BADC765003639B7 /* Preview Assets.xcassets */; };
+		113978C42BB4941A003639B7 /* MusicKitAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113978C32BB4941A003639B7 /* MusicKitAPIService.swift */; };
+		113978C72BB49427003639B7 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113978C62BB49427003639B7 /* APIClient.swift */; };
+		113978C92BB4942E003639B7 /* APIError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113978C82BB4942E003639B7 /* APIError.swift */; };
+		113978CC2BB49635003639B7 /* SongLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113978CB2BB49635003639B7 /* SongLoader.swift */; };
+		113978CE2BB49642003639B7 /* AuthorizationLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113978CD2BB49642003639B7 /* AuthorizationLoader.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -45,6 +50,11 @@
 		113978A42BADC764003639B7 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		113978A62BADC765003639B7 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		113978A92BADC765003639B7 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		113978C32BB4941A003639B7 /* MusicKitAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicKitAPIService.swift; sourceTree = "<group>"; };
+		113978C62BB49427003639B7 /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		113978C82BB4942E003639B7 /* APIError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIError.swift; sourceTree = "<group>"; };
+		113978CB2BB49635003639B7 /* SongLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongLoader.swift; sourceTree = "<group>"; };
+		113978CD2BB49642003639B7 /* AuthorizationLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthorizationLoader.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -110,6 +120,8 @@
 		113978A12BADC764003639B7 /* cs207-finalproj */ = {
 			isa = PBXGroup;
 			children = (
+				113978CA2BB4961B003639B7 /* Services */,
+				113978C22BB493AB003639B7 /* API */,
 				0FD31F352BB3728A001EF16C /* Widgets */,
 				0FD31F342BB37281001EF16C /* Features */,
 				0FD31F332BB37271001EF16C /* Models */,
@@ -128,6 +140,33 @@
 				113978A92BADC765003639B7 /* Preview Assets.xcassets */,
 			);
 			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		113978C22BB493AB003639B7 /* API */ = {
+			isa = PBXGroup;
+			children = (
+				113978C52BB4941E003639B7 /* APIClient */,
+				113978C32BB4941A003639B7 /* MusicKitAPIService.swift */,
+			);
+			path = API;
+			sourceTree = "<group>";
+		};
+		113978C52BB4941E003639B7 /* APIClient */ = {
+			isa = PBXGroup;
+			children = (
+				113978C62BB49427003639B7 /* APIClient.swift */,
+				113978C82BB4942E003639B7 /* APIError.swift */,
+			);
+			path = APIClient;
+			sourceTree = "<group>";
+		};
+		113978CA2BB4961B003639B7 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				113978CB2BB49635003639B7 /* SongLoader.swift */,
+				113978CD2BB49642003639B7 /* AuthorizationLoader.swift */,
+			);
+			path = Services;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -201,12 +240,16 @@
 			buildActionMask = 2147483647;
 			files = (
 				0FD31F402BB3739E001EF16C /* PlaylistDetail.swift in Sources */,
+				113978CC2BB49635003639B7 /* SongLoader.swift in Sources */,
+				113978C72BB49427003639B7 /* APIClient.swift in Sources */,
 				0FD31F392BB37338001EF16C /* Song.swift in Sources */,
 				0FD31F3D2BB37361001EF16C /* SongDetail.swift in Sources */,
 				113978A52BADC764003639B7 /* ContentView.swift in Sources */,
 				113978A32BADC764003639B7 /* cs207_finalprojApp.swift in Sources */,
 				0FD31F462BB373E1001EF16C /* TabContainer.swift in Sources */,
+				113978CE2BB49642003639B7 /* AuthorizationLoader.swift in Sources */,
 				0FD31F4E2BB37441001EF16C /* Recommended.swift in Sources */,
+				113978C42BB4941A003639B7 /* MusicKitAPIService.swift in Sources */,
 				0FD31F422BB373B2001EF16C /* Search.swift in Sources */,
 				0FD31F372BB372BC001EF16C /* TextFieldWithLabel.swift in Sources */,
 				0FD31F522BB3800B001EF16C /* PreviewContainer.swift in Sources */,
@@ -215,6 +258,7 @@
 				0FD31F4A2BB37412001EF16C /* Favorites.swift in Sources */,
 				0FD31F3B2BB37343001EF16C /* Playlist.swift in Sources */,
 				0FD31F442BB373CD001EF16C /* PlaylistForm.swift in Sources */,
+				113978C92BB4942E003639B7 /* APIError.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
