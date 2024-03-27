@@ -4,7 +4,7 @@ import SwiftData
 struct TabContainer: View {
     
     var body: some View {
-        TabView{
+        TabView {
             NavigationStack {
                 Explore()
             }
@@ -23,7 +23,6 @@ struct TabContainer: View {
             .tabItem {
                 Label("Favorites", systemImage: "magnifyingglass")
             }
-            
             NavigationStack {
                 Search()
             }
@@ -33,6 +32,7 @@ struct TabContainer: View {
         }
     }
 }
+
 
 #Preview {
     let preview = PreviewContainer([Playlist.self])

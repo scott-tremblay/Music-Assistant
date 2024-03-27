@@ -21,7 +21,6 @@
 		0FD31F4E2BB37441001EF16C /* Recommended.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD31F4D2BB37441001EF16C /* Recommended.swift */; };
 		0FD31F522BB3800B001EF16C /* PreviewContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD31F512BB3800B001EF16C /* PreviewContainer.swift */; };
 		113978A32BADC764003639B7 /* cs207_finalprojApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113978A22BADC764003639B7 /* cs207_finalprojApp.swift */; };
-		113978A52BADC764003639B7 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113978A42BADC764003639B7 /* ContentView.swift */; };
 		113978A72BADC765003639B7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 113978A62BADC765003639B7 /* Assets.xcassets */; };
 		113978AA2BADC765003639B7 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 113978A92BADC765003639B7 /* Preview Assets.xcassets */; };
 		113978C42BB4941A003639B7 /* MusicKitAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113978C32BB4941A003639B7 /* MusicKitAPIService.swift */; };
@@ -47,7 +46,6 @@
 		0FD31F512BB3800B001EF16C /* PreviewContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewContainer.swift; sourceTree = "<group>"; };
 		1139789F2BADC764003639B7 /* cs207-finalproj.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "cs207-finalproj.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		113978A22BADC764003639B7 /* cs207_finalprojApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = cs207_finalprojApp.swift; sourceTree = "<group>"; };
-		113978A42BADC764003639B7 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		113978A62BADC765003639B7 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		113978A92BADC765003639B7 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		113978C32BB4941A003639B7 /* MusicKitAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicKitAPIService.swift; sourceTree = "<group>"; };
@@ -127,7 +125,6 @@
 				0FD31F332BB37271001EF16C /* Models */,
 				113978A22BADC764003639B7 /* cs207_finalprojApp.swift */,
 				0FD31F452BB373E1001EF16C /* TabContainer.swift */,
-				113978A42BADC764003639B7 /* ContentView.swift */,
 				113978A62BADC765003639B7 /* Assets.xcassets */,
 				113978A82BADC765003639B7 /* Preview Content */,
 			);
@@ -244,7 +241,6 @@
 				113978C72BB49427003639B7 /* APIClient.swift in Sources */,
 				0FD31F392BB37338001EF16C /* Song.swift in Sources */,
 				0FD31F3D2BB37361001EF16C /* SongDetail.swift in Sources */,
-				113978A52BADC764003639B7 /* ContentView.swift in Sources */,
 				113978A32BADC764003639B7 /* cs207_finalprojApp.swift in Sources */,
 				0FD31F462BB373E1001EF16C /* TabContainer.swift in Sources */,
 				113978CE2BB49642003639B7 /* AuthorizationLoader.swift in Sources */,
@@ -395,6 +391,7 @@
 				DEVELOPMENT_TEAM = U6J58C8CJT;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSAppleMusicUsageDescription = "Please allow to continue";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -425,6 +422,7 @@
 				DEVELOPMENT_TEAM = U6J58C8CJT;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSAppleMusicUsageDescription = "Please allow to continue";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
