@@ -46,10 +46,6 @@ extension Playlist {
     }
     static let previewData = [
         Playlist(name: "Wolf Hall", genre: "Hilary Mantel", details: "vintage", coverImageURL: URL(string:"https://education-jrp.s3.amazonaws.com/BookImages/Book-WolfHall.jpg")!, songs: [Song(name: "Wolf Hall", artist: "Hilary Mantel", album: "vintage", albumUrl: URL(string:"https://education-jrp.s3.amazonaws.com/BookImages/Book-WolfHall.jpg")!, notes: "test notes")
-        
-        
-        
-        
         ])
     ]
 }
