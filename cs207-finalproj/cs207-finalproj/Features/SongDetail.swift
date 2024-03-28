@@ -8,10 +8,32 @@
 import SwiftUI
 
 struct SongDetail: View {
-    var body: some View {
-        Text("Hello, World!")
-    }
-}
+    @State private var descriptionText: String = ""
+       
+       var body: some View {
+           VStack {
+               Spacer()
+               
+               Text("Description")
+                   .font(.title)
+                   .padding()
+               
+               DescriptionTextBox(descriptionText: $descriptionText)
+                   .padding()
+                   .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
+               
+               Spacer()
+           }
+       }
+   }
+
+   struct SongDescriptionTextBox: View {
+       @Binding var descriptionText: String
+       
+       var body: some View {
+           TextEditor(text: $descriptionText)
+       }
+   }
 
 #Preview {
     SongDetail()

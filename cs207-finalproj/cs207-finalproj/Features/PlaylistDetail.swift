@@ -8,12 +8,32 @@
 import SwiftUI
 
 struct PlaylistDetail: View {
-    var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
-        Text("QUICK TEST RUN TO MAKE SURE EVERYTHING WORKS")
-        Text("Try 2")
-    }
-}
+    @State private var descriptionText: String = ""
+       
+       var body: some View {
+           VStack {
+               Spacer()
+               
+               Text("Description")
+                   .font(.title)
+                   .padding()
+               
+               DescriptionTextBox(descriptionText: $descriptionText)
+                   .padding()
+                   .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
+               
+               Spacer()
+           }
+       }
+   }
+
+   struct DescriptionTextBox: View {
+       @Binding var descriptionText: String
+       
+       var body: some View {
+           TextEditor(text: $descriptionText)
+       }
+   }
 
 #Preview {
     PlaylistDetail()
