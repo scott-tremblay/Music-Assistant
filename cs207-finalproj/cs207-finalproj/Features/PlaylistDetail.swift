@@ -9,32 +9,44 @@ import SwiftUI
 
 struct PlaylistDetail: View {
     @State private var descriptionText: String = ""
-       
-       var body: some View {
-           VStack {
-               Spacer()
-               
-               Text("Description")
-                   .font(.title)
-                   .padding()
-               
-               DescriptionTextBox(descriptionText: $descriptionText)
-                   .padding()
-                   .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
-               
-               Spacer()
-           }
-       }
-   }
+    var playlist: Playlist
+    
+    var body: some View {
+        VStack {
+            Spacer()
+            
+            Text("Description")
+                .font(.title)
+                .padding()
+            
+            DescriptionTextBox(descriptionText: $descriptionText)
+                .padding()
+                .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
+            
+            NavigationView {
+                List(playlist.songs) { song in
+                    NavigationLink(destination: SongDetail(descriptionText: $descriptionText, song: song)) {
+                        Text(song.name)
+                    }
+                }
+                .navigationBarTitle(playlist.name)
+            }
+            
+            Spacer()
+        }
+    }
+}
 
-   struct DescriptionTextBox: View {
-       @Binding var descriptionText: String
-       
-       var body: some View {
-           TextEditor(text: $descriptionText)
-       }
-   }
+struct DescriptionTextBox: View {
+    @Binding var descriptionText: String
+    
+    var body: some View {
+        TextEditor(text: $descriptionText)
+    }
+}
 
 #Preview {
-    PlaylistDetail()
+    NavigationView {
+        PlaylistDetail(playlist: Playlist.previewData[0])
+    }
 }
