@@ -25,7 +25,7 @@ struct PlaylistDetail: View {
             
             NavigationView {
                 List(playlist.songs) { song in
-                    NavigationLink(destination: SongDetail(descriptionText: $descriptionText, song: song)) {
+                    NavigationLink(destination: SongDetail(descriptionText: $descriptionText, song: song, playlists: <#[Playlist]#>)) {
                         Text(song.name)
                     }
                 }
