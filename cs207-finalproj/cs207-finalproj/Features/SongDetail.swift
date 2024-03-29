@@ -5,7 +5,10 @@
 //  Created by Lucas Bulczynski on 3/26/24.
 //
 
+import Foundation
 import SwiftUI
+import UIKit
+import SwiftData
 
 struct SongDetail: View {
     @Binding var descriptionText: String
@@ -16,9 +19,13 @@ struct SongDetail: View {
     var body: some View {
         NavigationStack {
             VStack {
+                
+                
+                // NEED TO PUT THE API CALL FOR IMAGE HERE AT TOP
+                
                 Spacer()
                 
-                Text("Description")
+                Text("@User name")
                     .font(.title)
                     .padding()
                 

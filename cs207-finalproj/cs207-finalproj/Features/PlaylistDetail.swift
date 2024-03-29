@@ -5,13 +5,18 @@
 //  Created by Lucas Bulczynski on 3/26/24.
 //
 
+import Foundation
 import SwiftUI
+import UIKit
+import SwiftData
 
 struct PlaylistDetail: View {
     @State private var descriptionText: String = ""
     var playlist: Playlist
-    
     var body: some View {
+        
+        // PLAYLIST COVER PHOTO API CALL
+        
         VStack {
             Spacer()
             
