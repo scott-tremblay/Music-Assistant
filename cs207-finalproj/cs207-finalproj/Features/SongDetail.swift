@@ -4,73 +4,76 @@
 //
 //  Created by Lucas Bulczynski on 3/26/24.
 //
-
 import Foundation
 import SwiftUI
 import UIKit
 import SwiftData
-
 struct SongDetail: View {
     @Binding var descriptionText: String
     var song: Song
     var playlists: [Playlist]
     @State private var selectedPlaylist: Playlist?
+    @State private var albumCoverImage: UIImage?
     
     var body: some View {
-        NavigationStack {
+        NavigationView {
             VStack {
+                if let albumCoverImage = albumCoverImage {
+                    Image(uiImage: albumCoverImage)
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(height: 200)
+                        .padding()
+                }
                 
-                
-                // NEED TO PUT THE API CALL FOR IMAGE HERE AT TOP
-                
-                Spacer()
-                
-                Text("@User name")
+                Text("\(song.name) - \(song.artist)")
                     .font(.title)
                     .padding()
                 
-                SongDescriptionTextBox(descriptionText: $descriptionText)
+                ScrollView {
+                    VStack {
+                        ForEach(playlists) { playlist in
+                            NavigationLink(destination: PlaylistDetail(playlist: playlist)) {
+                                Text(playlist.name)
+                            }
+                        }
+                    }
+                }
+                .padding()
+                
+                Text("Note:")
+                    .font(.title)
+                    .padding()
+                TextEditor(text: $descriptionText)
                     .padding()
                     .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
-                
-                if let selectedPlaylist = selectedPlaylist {
-                    NavigationLink(destination: PlaylistDetail(playlist: selectedPlaylist)) {
-                        Text("View Playlist")
-                    }
-                } else {
-                    Text("This song is not in any playlists.")
-                }
+                    .border(Color.gray)
+                    .padding()
                 
                 Spacer()
             }
             .navigationBarTitle(song.name)
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Menu {
-                        ForEach(playlists) { playlist in
-                            Button(action: {
-                                selectedPlaylist = playlist
-                            }) {
-                                Text(playlist.name)
-                            }
-                        }
-                    } label: {
-                        Image(systemName: "list.bullet")
-                    }
-                }
+            .onAppear {
+                fetchAlbumCoverImage()
             }
         }
     }
-}
-
-struct SongDescriptionTextBox: View {
-    @Binding var descriptionText: String
     
-    var body: some View {
-        TextEditor(text: $descriptionText)
+    func fetchAlbumCoverImage() {
+        guard let url = song.albumURL else { return }
+        
+        URLSession.shared.dataTask(with: url) { data, response, error in
+            guard let data = data, error == nil else {
+                // Handle error
+                return
+            }
+            
+            DispatchQueue.main.async {
+                albumCoverImage = UIImage(data: data)
+            }
+        }.resume()
     }
 }
-
 #Preview {
     SongDetail(descriptionText: .constant(""), song: Song.previewData[0], playlists: Playlist.previewData)
 }
