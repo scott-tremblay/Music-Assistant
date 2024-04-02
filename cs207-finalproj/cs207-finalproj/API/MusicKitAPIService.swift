@@ -34,5 +34,12 @@ struct MusicKitAPIService: APIClient {
         return try await request.response()
     }
     
+    func fetchRecentlyPlayed() async throws -> MusicRecentlyPlayedResponse<MusicKit.Song> {
+        var request = MusicRecentlyPlayedRequest<MusicKit.Song>()
+        
+        request.limit = 5
+        return try await request.response()
+    }
+    
 }
 

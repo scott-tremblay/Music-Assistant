@@ -29,6 +29,8 @@
 		113978CC2BB49635003639B7 /* SongLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113978CB2BB49635003639B7 /* SongLoader.swift */; };
 		113978CE2BB49642003639B7 /* AuthorizationLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113978CD2BB49642003639B7 /* AuthorizationLoader.swift */; };
 		113978D02BB49DAA003639B7 /* ArtistLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113978CF2BB49DAA003639B7 /* ArtistLoader.swift */; };
+		113978D22BBC89E7003639B7 /* RecentlyPlayedSongLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113978D12BBC89E7003639B7 /* RecentlyPlayedSongLoader.swift */; };
+		113978D62BBC9971003639B7 /* Artwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113978D52BBC9971003639B7 /* Artwork.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -55,6 +57,8 @@
 		113978CB2BB49635003639B7 /* SongLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongLoader.swift; sourceTree = "<group>"; };
 		113978CD2BB49642003639B7 /* AuthorizationLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthorizationLoader.swift; sourceTree = "<group>"; };
 		113978CF2BB49DAA003639B7 /* ArtistLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtistLoader.swift; sourceTree = "<group>"; };
+		113978D12BBC89E7003639B7 /* RecentlyPlayedSongLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentlyPlayedSongLoader.swift; sourceTree = "<group>"; };
+		113978D52BBC9971003639B7 /* Artwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Artwork.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -97,6 +101,7 @@
 			isa = PBXGroup;
 			children = (
 				0FD31F362BB372BC001EF16C /* TextFieldWithLabel.swift */,
+				113978D52BBC9971003639B7 /* Artwork.swift */,
 			);
 			path = Widgets;
 			sourceTree = "<group>";
@@ -165,6 +170,7 @@
 				113978CB2BB49635003639B7 /* SongLoader.swift */,
 				113978CD2BB49642003639B7 /* AuthorizationLoader.swift */,
 				113978CF2BB49DAA003639B7 /* ArtistLoader.swift */,
+				113978D12BBC89E7003639B7 /* RecentlyPlayedSongLoader.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -250,6 +256,8 @@
 				0FD31F4E2BB37441001EF16C /* Recommended.swift in Sources */,
 				113978C42BB4941A003639B7 /* MusicKitAPIService.swift in Sources */,
 				0FD31F422BB373B2001EF16C /* Search.swift in Sources */,
+				113978D22BBC89E7003639B7 /* RecentlyPlayedSongLoader.swift in Sources */,
+				113978D62BBC9971003639B7 /* Artwork.swift in Sources */,
 				0FD31F372BB372BC001EF16C /* TextFieldWithLabel.swift in Sources */,
 				0FD31F522BB3800B001EF16C /* PreviewContainer.swift in Sources */,
 				0FD31F4C2BB3742F001EF16C /* Explore.swift in Sources */,
