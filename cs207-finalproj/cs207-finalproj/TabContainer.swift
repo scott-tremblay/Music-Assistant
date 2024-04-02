@@ -21,7 +21,7 @@ struct TabContainer: View {
                 Favorites()
             }
             .tabItem {
-                Label("Favorites", systemImage: "magnifyingglass")
+                Label("Favorites", systemImage: "star")
             }
             
             NavigationStack {
