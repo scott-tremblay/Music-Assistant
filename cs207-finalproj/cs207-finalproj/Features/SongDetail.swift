@@ -8,6 +8,8 @@ import Foundation
 import SwiftUI
 import UIKit
 import SwiftData
+
+
 struct SongDetail: View {
     @Binding var descriptionText: String
     var song: Song
@@ -74,6 +76,14 @@ struct SongDetail: View {
         }.resume()
     }
 }
+
 #Preview {
-    SongDetail(descriptionText: .constant(""), song: Song.previewData[0], playlists: Playlist.previewData)
+    let preview = PreviewContainer([Song.self, Playlist.self])
+    let song = Song.previewData[0]
+    let playlist = Playlist.previewData[0]
+    return NavigationStack {
+        SongDetail(descriptionText: .constant(""), song: song, playlists: [playlist])
+            .modelContainer (preview.container)
+    }
+        
 }

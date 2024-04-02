@@ -9,6 +9,7 @@ import Foundation
 import SwiftUI
 import UIKit
 import SwiftData
+
 struct PlaylistDetail: View {
     @State private var descriptionText: String = ""
     var playlist: Playlist
@@ -42,11 +43,12 @@ struct PlaylistDetail: View {
             
             // Song List
             NavigationView {
-                List(playlist.songs) { song in
-                    NavigationLink(destination: SongDetail(descriptionText: $descriptionText, song: song, playlists: [])) {
-                        Text(song.name)
-                    }
-                }
+                Text("Songs will go here")
+//                List(playlist.songs) { song in
+//                    NavigationLink(destination: SongDetail(descriptionText: $descriptionText, song: song, playlists: [])) {
+//                        Text(song.name)
+//                    }
+//                }
                 .navigationBarTitle(playlist.name)
             }
             
@@ -73,8 +75,13 @@ struct PlaylistDetail: View {
         }.resume()
     }
 }
+
 #Preview {
-    NavigationView {
-        PlaylistDetail(playlist: Playlist.previewData[0])
+    let preview = PreviewContainer([Playlist.self])
+    let playlist = Playlist.previewData[0]
+    return NavigationStack {
+        PlaylistDetail(playlist: playlist)
+            .modelContainer (preview.container)
     }
+        
 }
