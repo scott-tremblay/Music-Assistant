@@ -32,6 +32,7 @@
 		113978D02BB49DAA003639B7 /* ArtistLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113978CF2BB49DAA003639B7 /* ArtistLoader.swift */; };
 		113978D22BBC89E7003639B7 /* RecentlyPlayedSongLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113978D12BBC89E7003639B7 /* RecentlyPlayedSongLoader.swift */; };
 		113978D62BBC9971003639B7 /* Artwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113978D52BBC9971003639B7 /* Artwork.swift */; };
+		113978DA2BBDF0A9003639B7 /* LibraryLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113978D92BBDF0A9003639B7 /* LibraryLoader.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -61,6 +62,7 @@
 		113978CF2BB49DAA003639B7 /* ArtistLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtistLoader.swift; sourceTree = "<group>"; };
 		113978D12BBC89E7003639B7 /* RecentlyPlayedSongLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentlyPlayedSongLoader.swift; sourceTree = "<group>"; };
 		113978D52BBC9971003639B7 /* Artwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Artwork.swift; sourceTree = "<group>"; };
+		113978D92BBDF0A9003639B7 /* LibraryLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryLoader.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -182,6 +184,7 @@
 				113978CD2BB49642003639B7 /* AuthorizationLoader.swift */,
 				113978CF2BB49DAA003639B7 /* ArtistLoader.swift */,
 				113978D12BBC89E7003639B7 /* RecentlyPlayedSongLoader.swift */,
+				113978D92BBDF0A9003639B7 /* LibraryLoader.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -276,6 +279,7 @@
 				0FD31F482BB373FC001EF16C /* PlaylistAdd.swift in Sources */,
 				0FD31F4A2BB37412001EF16C /* Favorites.swift in Sources */,
 				0FD31F3B2BB37343001EF16C /* Playlist.swift in Sources */,
+				113978DA2BBDF0A9003639B7 /* LibraryLoader.swift in Sources */,
 				0FD31F442BB373CD001EF16C /* PlaylistForm.swift in Sources */,
 				113978C92BB4942E003639B7 /* APIError.swift in Sources */,
 				113978D02BB49DAA003639B7 /* ArtistLoader.swift in Sources */,

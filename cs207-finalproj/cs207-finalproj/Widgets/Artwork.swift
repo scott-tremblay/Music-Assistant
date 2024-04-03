@@ -15,21 +15,42 @@ struct Artwork: View {
     var height: CGFloat = 50
     
     var body: some View {
-        AsyncImage(url: url,
-                   content: {song in
-            song
-                .resizable()
-                .aspectRatio(contentMode: .fit)
-        },
-                   placeholder: {
-            if url != nil {
-                ProgressView()
-            }
-            else {
-                Image(systemName: "film.fill")
-            }
-        })
-        .frame(width: width, height: height, alignment: .center)
+        switch type {
+        case .artist:
+            AsyncImage(url: url,
+                       content: {song in
+                song
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+            },
+                       placeholder: {
+                if url != nil {
+                    ProgressView()
+                }
+                else {
+                    Image(systemName: "film.fill")
+                }
+            })
+            .frame(width: width, height: height, alignment: .center)
+            .cornerRadius(10.0)
+        default:
+            AsyncImage(url: url,
+                       content: {song in
+                song
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+            },
+                       placeholder: {
+                if url != nil {
+                    ProgressView()
+                }
+                else {
+                    Image(systemName: "film.fill")
+                }
+            })
+            .frame(width: width, height: height, alignment: .center)
+        }
+        
     }
     
     

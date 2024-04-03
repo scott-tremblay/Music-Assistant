@@ -18,12 +18,26 @@ struct MusicKitAPIService: APIClient {
     
     func fetchSong(songName: String) async throws -> MusicCatalogSearchResponse {
         var request = MusicCatalogSearchRequest(term: songName,
-                                                types: [MusicKit.Song.self])
+                                                types: [MusicKit.Song.self,
+                                                        Album.self,
+                                                        Artist.self])
         request.includeTopResults = true
         request.limit = 10
         
         return try await request.response()
     }
+    
+    func fetchSongFromLibrary(songName: String, limit: Int = 10) async throws -> MusicLibrarySearchResponse {
+        var request = MusicLibrarySearchRequest(term: songName, types: [MusicKit.Song.self,
+                                                                        Album.self,
+                                                                        Artist.self])
+        
+        request.includeTopResults = true
+        request.limit = limit
+        
+        return try await request.response()
+    }
+    
     
     func fetchArtist(artistName: String) async throws -> MusicCatalogSearchResponse {
         var request = MusicCatalogSearchRequest(term: artistName,
@@ -40,6 +54,13 @@ struct MusicKitAPIService: APIClient {
         request.limit = 5
         return try await request.response()
     }
+    
+//    func fetchRecommendation() async throws -> MusicPersonalRecommendationsResponse {
+//        var request = MusicPersonalRecommendationsRequest()
+//        
+//        request.limit = 10
+//        return try await request.response()
+//    }
     
 }
 
