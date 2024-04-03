@@ -27,7 +27,6 @@ struct SongDetail: View {
                         .frame(height: 200)
                         .padding()
                 }
-                
                 Text("\(song.name) - \(song.artist)")
                     .font(.title)
                     .padding()
@@ -77,13 +76,17 @@ struct SongDetail: View {
     }
 }
 
+
 #Preview {
-    let preview = PreviewContainer([Song.self, Playlist.self])
-    let song = Song.previewData[0]
-    let playlist = Playlist.previewData[0]
-    return NavigationStack {
-        SongDetail(descriptionText: .constant(""), song: song, playlists: [playlist])
-            .modelContainer (preview.container)
-    }
-        
+  let previewContainer = ModelData.preview
+  let descriptor1 = FetchDescriptor<Song>(sortBy: [SortDescriptor(\.name)])
+  let songs = try? previewContainer.mainContext.fetch(descriptor1)
+  let song = songs!.last!
+    let descriptor2 = FetchDescriptor<Playlist>(sortBy: [SortDescriptor(\.name)])
+    let playlists = try? previewContainer.mainContext.fetch(descriptor2)
+    //let playlist = playlists!.last!
+    
+    return NavigationStack { SongDetail(descriptionText: .constant(""), song: song, playlists: playlists ?? []).modelContainer(previewContainer)
+  }
 }
+

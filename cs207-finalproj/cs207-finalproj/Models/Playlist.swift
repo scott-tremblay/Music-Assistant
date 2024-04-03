@@ -1,6 +1,7 @@
 import UIKit
 import Foundation
 import SwiftData
+import SwiftUI
 
 @Model
 class Playlist: Identifiable{
@@ -9,7 +10,9 @@ class Playlist: Identifiable{
     var genre: String
     var details: String?
     var coverImageURL: URL?
-    var songs: [Song]
+    
+    @Relationship
+    var songs: [Song]? = []
     
     init(id: UUID = UUID(), name: String, genre: String, details: String? = nil, coverImageURL: URL? = nil, songs: [Song] = []) {
         self.id = id
@@ -19,6 +22,8 @@ class Playlist: Identifiable{
         self.songs = songs
         self.coverImageURL = coverImageURL
     }
+    
+
 }
 
 extension Playlist {
@@ -45,8 +50,11 @@ extension Playlist {
         context.insert(playlist)
     }
     static let previewData = [
-        Playlist(name: "Wolf Hall", genre: "Hilary Mantel", details: "vintage", coverImageURL: URL(string:"https://education-jrp.s3.amazonaws.com/BookImages/Book-WolfHall.jpg")!, songs: [Song(name: "Wolf Hall", artist: "Hilary Mantel", album: "vintage", albumUrl: URL(string:"https://education-jrp.s3.amazonaws.com/BookImages/Book-WolfHall.jpg")!, notes: "test notes")
-        ])
+        Playlist(name: "playlist1", genre: "hip hop", details: "vintage", coverImageURL: URL(string:"https://education-jrp.s3.amazonaws.com/BookImages/Book-WolfHall.jpg")!)
     ]
 }
+
+
+
+
 

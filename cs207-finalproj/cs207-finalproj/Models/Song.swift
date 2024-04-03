@@ -1,6 +1,7 @@
 import UIKit
 import Foundation
 import SwiftData
+import SwiftUI
 
 @Model
 class Song: Identifiable{
@@ -11,6 +12,9 @@ class Song: Identifiable{
     var albumURL: URL?
     var notes: String?
     
+    @Relationship(inverse: \Playlist.songs)
+    var playlist: Playlist?
+    
     init(id: UUID = UUID(), name: String, artist: String, album: String? = nil, albumUrl: URL? = nil, notes: String = "") {
         self.id = id
         self.name = name
@@ -19,12 +23,7 @@ class Song: Identifiable{
         self.albumURL = albumURL
         self.notes = notes
     }
+    
+    
 }
 
-
-//Note this is random below
-extension Song {
-    static let previewData = [
-        Song(name: "Wolf Hall", artist: "Hilary Mantel", album: "vintage", albumUrl: URL(string:"https://education-jrp.s3.amazonaws.com/BookImages/Book-WolfHall.jpg")!, notes: "test notes")
-    ]
-}

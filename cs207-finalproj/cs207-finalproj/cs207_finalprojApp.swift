@@ -11,7 +11,19 @@ import SwiftData
 @main
 struct cs207_finalprojApp: App {
     let authorizationLoader = AuthorizationLoader()
-    
+    var sharedModelContainer: ModelContainer = {
+      let schema = Schema([
+        Playlist.self,
+        Song.self
+      ])
+      let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
+      
+      do {
+        return try ModelContainer(for: schema, configurations: [modelConfiguration])
+      } catch {
+        fatalError("Could not create ModelContainer: \(error)")
+      }
+    }()
     var body: some Scene {
         WindowGroup {
             NavigationView {
@@ -27,7 +39,7 @@ struct cs207_finalprojApp: App {
                     switch result {
                     case .authorized:
                         TabContainer()
-                            .modelContainer(for: Song.self)
+                            .modelContainer(sharedModelContainer)
                     default:
                         Text("Permission not authorized")
                     }

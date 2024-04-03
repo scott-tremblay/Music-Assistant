@@ -14,14 +14,17 @@ struct PlaylistForm: View {
         Form{
             TextFieldWithLabel(label: "Name", text: $data.name, prompt: "Name")
             TextFieldWithLabel(label: "Cover Photo URL", text: $data.coverImageURL, prompt: "Cover Photo URL")
-//            TextFieldWithLabel(label: "Author", text: $data.author, prompt: "Author")
+            TextFieldWithLabel(label: "Genre", text: $data.genre, prompt: "Genre")
+            TextFieldWithLabel(label: "Description", text: $data.details, prompt: "Description")
         }
     }
 }
 
 #Preview {
-    let preview = PreviewContainer([Playlist.self])
+    let previewContainer = ModelData.preview
     let data = Binding.constant(Playlist.previewData[0].dataForForm)
     return PlaylistForm(data: data)
-        .modelContainer(preview.container)
+        .modelContainer(previewContainer)
 }
+    
+

@@ -77,11 +77,13 @@ struct PlaylistDetail: View {
 }
 
 #Preview {
-    let preview = PreviewContainer([Playlist.self])
-    let playlist = Playlist.previewData[0]
-    return NavigationStack {
-        PlaylistDetail(playlist: playlist)
-            .modelContainer (preview.container)
-    }
-        
+  let previewContainer = ModelData.preview
+ 
+    let descriptor2 = FetchDescriptor<Playlist>(sortBy: [SortDescriptor(\.name)])
+    let playlists = try? previewContainer.mainContext.fetch(descriptor2)
+    let playlist = playlists!.last!
+    
+    return NavigationStack { PlaylistDetail(playlist: playlist).modelContainer(previewContainer)
+  }
 }
+

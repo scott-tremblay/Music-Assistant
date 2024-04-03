@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0F2A66042BBCD04D00D1C572 /* ModelData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F2A66032BBCD04D00D1C572 /* ModelData.swift */; };
 		0FD31F372BB372BC001EF16C /* TextFieldWithLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD31F362BB372BC001EF16C /* TextFieldWithLabel.swift */; };
 		0FD31F392BB37338001EF16C /* Song.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD31F382BB37338001EF16C /* Song.swift */; };
 		0FD31F3B2BB37343001EF16C /* Playlist.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD31F3A2BB37343001EF16C /* Playlist.swift */; };
@@ -34,6 +35,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0F2A66032BBCD04D00D1C572 /* ModelData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelData.swift; sourceTree = "<group>"; };
 		0FD31F362BB372BC001EF16C /* TextFieldWithLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextFieldWithLabel.swift; sourceTree = "<group>"; };
 		0FD31F382BB37338001EF16C /* Song.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Song.swift; sourceTree = "<group>"; };
 		0FD31F3A2BB37343001EF16C /* Playlist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Playlist.swift; sourceTree = "<group>"; };
@@ -72,12 +74,21 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		0F2A66052BBCD36900D1C572 /* Navigation */ = {
+			isa = PBXGroup;
+			children = (
+				0FD31F452BB373E1001EF16C /* TabContainer.swift */,
+			);
+			path = Navigation;
+			sourceTree = "<group>";
+		};
 		0FD31F332BB37271001EF16C /* Models */ = {
 			isa = PBXGroup;
 			children = (
 				0FD31F382BB37338001EF16C /* Song.swift */,
 				0FD31F3A2BB37343001EF16C /* Playlist.swift */,
 				0FD31F512BB3800B001EF16C /* PreviewContainer.swift */,
+				0F2A66032BBCD04D00D1C572 /* ModelData.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -125,13 +136,13 @@
 		113978A12BADC764003639B7 /* cs207-finalproj */ = {
 			isa = PBXGroup;
 			children = (
+				0F2A66052BBCD36900D1C572 /* Navigation */,
 				113978CA2BB4961B003639B7 /* Services */,
 				113978C22BB493AB003639B7 /* API */,
 				0FD31F352BB3728A001EF16C /* Widgets */,
 				0FD31F342BB37281001EF16C /* Features */,
 				0FD31F332BB37271001EF16C /* Models */,
 				113978A22BADC764003639B7 /* cs207_finalprojApp.swift */,
-				0FD31F452BB373E1001EF16C /* TabContainer.swift */,
 				113978A62BADC765003639B7 /* Assets.xcassets */,
 				113978A82BADC765003639B7 /* Preview Content */,
 			);
@@ -248,6 +259,7 @@
 				0FD31F402BB3739E001EF16C /* PlaylistDetail.swift in Sources */,
 				113978CC2BB49635003639B7 /* SongLoader.swift in Sources */,
 				113978C72BB49427003639B7 /* APIClient.swift in Sources */,
+				0F2A66042BBCD04D00D1C572 /* ModelData.swift in Sources */,
 				0FD31F392BB37338001EF16C /* Song.swift in Sources */,
 				0FD31F3D2BB37361001EF16C /* SongDetail.swift in Sources */,
 				113978A32BADC764003639B7 /* cs207_finalprojApp.swift in Sources */,
