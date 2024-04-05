@@ -11,7 +11,7 @@ import SwiftData
 
 
 struct PlaylistAdd: View {
-  //  @Environment (sortDescriptors: [SortDescriptor(\.name)]) private var playlists: FetchedResults<Playlist>
+    @Environment (sortDescriptors: [SortDescriptor(\.name)]) private var playlists: FetchedResults<Playlist>
     @State private var newPlaylistName: String = ""
     @Environment(\.managedObjectContext) private var viewContext
 
@@ -24,12 +24,12 @@ struct PlaylistAdd: View {
 
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
-   //                     ForEach(Array(playlists), id: \.self) { playlist in
+                        ForEach(Array(playlists), id: \.self) { playlist in
                             Button(action: {
                                 // Add song to playlist
                             }) {
-      //                          Text(playlist.name ?? "")
-      //                              .font(.body)
+                                Text(playlist.name ?? "")
+                                    .font(.body)
                             }
                         }
                     }
@@ -57,14 +57,15 @@ struct PlaylistAdd: View {
     }
 
     private func createNewPlaylist() {
-  //      let newPlaylist = Playlist(name: newPlaylistName, genre: "", details: nil, coverImageURL: nil)
+        let newPlaylist = Playlist(name: newPlaylistName, genre: "", details: nil, coverImageURL: nil)
  //       viewContext.insert(newPlaylist)
         do {
-//            try viewContext.save()
+            try viewContext.save()
         } catch {
             // Handle error
         }
     }
+}
 
 #Preview {
     PlaylistAdd()
