@@ -11,7 +11,8 @@ import SwiftData
 
 
 struct PlaylistAdd: View {
-    @Environment (sortDescriptors: [SortDescriptor(\.name)]) private var playlists: FetchedResults<Playlist>
+   //THIS PLAYLISTS VARIABLE HAS ERROR BUT JUST SO I CAN BUILD REST 
+    var playlists: [Playlist] = [Playlist(name: "test", genre: "Rock")]
     @State private var newPlaylistName: String = ""
     @Environment(\.managedObjectContext) private var viewContext
 
