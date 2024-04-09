@@ -21,11 +21,25 @@ class LibraryLoader {
     }
     
     @MainActor
-    func loadSongFromLibrary(name: String) async {
+    func loadSongFromLibrary(name: String, limit: Int = 10) async {
         self.state = .loading
         do {
-            let song = try await apiClient.fetchSongFromLibrary(songName: name)
+            let song = try await apiClient.fetchSongFromLibrary(songName: name, limit: limit)
             self.state = .success(data: song)
+        } catch {
+            self.state = .failed(error: error)
+        }
+    }
+    
+    @MainActor
+    func loadRandomSongsFromLibrary() async {
+        self.state = .loading
+        do {
+            let alphabet = "abcdefghijklmnopqrstuvwxyz"
+            if let randomLetter = alphabet.randomElement() {
+                let songs = try await apiClient.fetchSongFromLibrary(songName: randomLetter.description, limit: 25)
+                self.state = .success(data: songs)
+            }
         } catch {
             self.state = .failed(error: error)
         }

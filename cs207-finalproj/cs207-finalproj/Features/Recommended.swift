@@ -1,5 +1,5 @@
 //
-//  YouMightLike.swift
+//  Recommended.swift
 //  cs207-finalproj
 //
 //  Created by Lucas Bulczynski on 3/26/24.
@@ -12,61 +12,54 @@ struct Recommended: View {
     let recentlyPlayedSongsLoader = RecentlyPlayedSongLoader()
     let libraryLoader = LibraryLoader()
     
-//    var rememberTheseSongs: [MusicKit.Song] {
-//        GetFiveRandomSongsFromLibrary(libraryLoader: libraryLoader)
-//    }
-    
     var body: some View {
         
         VStack {
-            switch recentlyPlayedSongsLoader.state {
-            case .idle:
-                Color.clear
-            case .loading:
-                ProgressView()
-            case .failed(let error):
-                Text("Error \(error.localizedDescription)")
-            case .success(let recentlyPlayedSongs):
-                RecentlyPlayedView(recentlyPlayedSongs: recentlyPlayedSongs)
+            Text("Recommended")
+                .font(.title)
+            
+            Spacer()
+            
+            VStack(alignment: .leading) {
+                switch recentlyPlayedSongsLoader.state {
+                case .idle:
+                    Color.clear
+                case .loading:
+                    ProgressView()
+                case .failed(let error):
+                    Text("Error \(error.localizedDescription)")
+                case .success(let recentlyPlayedSongs):
+                    RecentlyPlayedView(recentlyPlayedSongs: recentlyPlayedSongs)
+                }
+                
+            }
+            .task {
+                await recentlyPlayedSongsLoader.loadRecentlyPlayedSongs()
             }
             
+            Spacer()
+            
+            VStack(alignment: .leading) {
+                switch libraryLoader.state {
+                case .idle:
+                    Color.clear
+                case .loading:
+                    ProgressView()
+                case .failed(let error):
+                    Text("Error \(error.localizedDescription)")
+                case .success(let randomSongs):
+                    RememberTheseView(randomSongs: randomSongs)
+                }
+            }
+            .task {
+                await libraryLoader.loadRandomSongsFromLibrary()
+            }
         }
-        .task {
-            await recentlyPlayedSongsLoader.loadRecentlyPlayedSongs()
-        }
-        
-        //RememberTheseView(rememberTheseSongs: rememberTheseSongs)
         
     }
 }
 
-//func GetFiveRandomSongsFromLibrary(libraryLoader: LibraryLoader) -> [MusicKit.Song] {
-//    var randomSongs: [MusicKit.Song] = []
-//    
-//        print(randomSongs.count)
-//        let alphabet = "abcdefghijklmnopqrstuvwxyz"
-//        
-//        if let randomLetter = alphabet.randomElement() {
-//            Task {
-//                await libraryLoader.loadSongFromLibrary(name: randomLetter.description)
-//            }
-//        }
-//        
-//        switch libraryLoader.state {
-//        case .idle:
-//            
-//        case .loading:
-//            ProgressView()
-//        case .failed(let error):
-//            break
-//        case .success(let randomSongResponse):
-//            if let randomSong = randomSongResponse.songs.first {
-//                randomSongs.append(randomSong)
-//            }
-//        }
-//    
-//    return randomSongs
-//}
+
 
 
 
@@ -75,14 +68,14 @@ struct RecentlyPlayedView: View {
     
     var body: some View {
         Text("Listen again")
-            .font(.title)
+            .font(.title2)
+            .fontWeight(.bold)
         
         List(recentlyPlayedSongs.items) {song in
             HStack {
                 
                 Artwork(type: .song,
-                        url: song.artwork?.url(width: 50, height: 50),
-                        width: 50, height: 50)
+                        url: song.artwork?.url(width: 25, height: 25))
                  
                 VStack(alignment: .leading) {
                     Text(song.title)
@@ -97,18 +90,22 @@ struct RecentlyPlayedView: View {
 }
 
 struct RememberTheseView: View {
-    let rememberTheseSongs: [MusicKit.Song]
+    let randomSongs: MusicLibrarySearchResponse
+    
+    var rememberTheseSongs: [MusicKit.Song] {
+        GetFiveRandomSongsFromLibrary(randomSongsResponse: randomSongs)
+    }
     
     var body: some View {
         Text("Remember These?")
-            .font(.title)
+            .font(.title2)
+            .fontWeight(.bold)
         
         List(rememberTheseSongs) {song in
             HStack {
                 
                 Artwork(type: .song,
-                        url: song.artwork?.url(width: 50, height: 50),
-                        width: 50, height: 50)
+                        url: song.artwork?.url(width: 25, height: 25))
                  
                 VStack(alignment: .leading) {
                     Text(song.title)
@@ -120,6 +117,18 @@ struct RememberTheseView: View {
             }
         }
     }
+}
+
+func GetFiveRandomSongsFromLibrary(randomSongsResponse: MusicLibrarySearchResponse) -> [MusicKit.Song] {
+    var randomSongs: [MusicKit.Song] = []
+    
+    while randomSongs.count < 5 {
+        if let randomSong = randomSongsResponse.songs.randomElement() {
+            randomSongs.append(randomSong)
+        }
+    }
+    
+    return randomSongs
 }
 
 #Preview {
