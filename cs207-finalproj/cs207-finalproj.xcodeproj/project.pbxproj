@@ -33,6 +33,7 @@
 		113978D22BBC89E7003639B7 /* RecentlyPlayedSongLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113978D12BBC89E7003639B7 /* RecentlyPlayedSongLoader.swift */; };
 		113978D62BBC9971003639B7 /* Artwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113978D52BBC9971003639B7 /* Artwork.swift */; };
 		113978DA2BBDF0A9003639B7 /* LibraryLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113978D92BBDF0A9003639B7 /* LibraryLoader.swift */; };
+		1823EEF62BC70A9200CDCC29 /* PlaylistList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1823EEF52BC70A9200CDCC29 /* PlaylistList.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -63,6 +64,7 @@
 		113978D12BBC89E7003639B7 /* RecentlyPlayedSongLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentlyPlayedSongLoader.swift; sourceTree = "<group>"; };
 		113978D52BBC9971003639B7 /* Artwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Artwork.swift; sourceTree = "<group>"; };
 		113978D92BBDF0A9003639B7 /* LibraryLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryLoader.swift; sourceTree = "<group>"; };
+		1823EEF52BC70A9200CDCC29 /* PlaylistList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaylistList.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -106,6 +108,7 @@
 				0FD31F492BB37412001EF16C /* Favorites.swift */,
 				0FD31F4B2BB3742F001EF16C /* Explore.swift */,
 				0FD31F4D2BB37441001EF16C /* Recommended.swift */,
+				1823EEF52BC70A9200CDCC29 /* PlaylistList.swift */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -265,6 +268,7 @@
 				0F2A66042BBCD04D00D1C572 /* ModelData.swift in Sources */,
 				0FD31F392BB37338001EF16C /* Song.swift in Sources */,
 				0FD31F3D2BB37361001EF16C /* SongDetail.swift in Sources */,
+				1823EEF62BC70A9200CDCC29 /* PlaylistList.swift in Sources */,
 				113978A32BADC764003639B7 /* cs207_finalprojApp.swift in Sources */,
 				0FD31F462BB373E1001EF16C /* TabContainer.swift in Sources */,
 				113978CE2BB49642003639B7 /* AuthorizationLoader.swift in Sources */,

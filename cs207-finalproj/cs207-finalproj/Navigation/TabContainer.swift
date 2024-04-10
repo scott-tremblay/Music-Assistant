@@ -22,6 +22,13 @@ struct TabContainer: View {
                 }
                 
                 NavigationStack {
+                    PlaylistList()
+                }
+                .tabItem {
+                    Label("Playlists", systemImage: "book")
+                }
+                
+                NavigationStack {
                     Favorites()
                 }
                 .tabItem {
@@ -35,7 +42,7 @@ struct TabContainer: View {
                     Label("Search", systemImage: "magnifyingglass")
                 }
             }
-            .padding(.horizontal)            
+            .padding(.horizontal)
             HStack(spacing: 0) {
                 Spacer()
                 Spacer()
@@ -52,3 +59,4 @@ struct TabContainer: View {
   TabContainer()
     .modelContainer(ModelData.preview)
 }
+
