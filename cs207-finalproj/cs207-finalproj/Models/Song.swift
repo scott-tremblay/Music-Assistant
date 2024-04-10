@@ -2,6 +2,7 @@ import UIKit
 import Foundation
 import SwiftData
 import SwiftUI
+import MusicKit
 
 @Model
 class Song: Identifiable{
@@ -10,18 +11,18 @@ class Song: Identifiable{
     var artist: String
     var album: String?
     var albumURL: URL?
-    var notes: String?
+    var notes: String
     
     @Relationship(inverse: \Playlist.songs)
-    var playlist: Playlist?
+    var playlists: [Playlist] = []
     
     init(id: UUID = UUID(), name: String, artist: String, album: String? = nil, albumUrl: URL? = nil, notes: String = "") {
         self.id = id
         self.name = name
         self.artist = artist
         self.album = album
-        self.albumURL = albumURL
         self.notes = notes
+        self.albumURL = albumURL
     }
     
     

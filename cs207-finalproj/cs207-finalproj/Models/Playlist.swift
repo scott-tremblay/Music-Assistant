@@ -8,13 +8,13 @@ class Playlist: Identifiable{
     var id: UUID =  UUID()
     var name: String
     var genre: String
-    var details: String?
+    var details: String
     var coverImageURL: URL?
     
     @Relationship
-    var songs: [Song]? = []
+    var songs: [Song] = []
     
-    init(id: UUID = UUID(), name: String, genre: String, details: String? = nil, coverImageURL: URL? = nil, songs: [Song] = []) {
+    init(id: UUID = UUID(), name: String, genre: String, details: String = "", coverImageURL: URL? = nil, songs: [Song] = []) {
         self.id = id
         self.name = name
         self.genre = genre
@@ -41,7 +41,7 @@ extension Playlist {
             name: name,
             coverImageURL: coverImageURL?.absoluteString ?? "",
             genre: genre,
-            details: details ?? ""
+            details: details
         )
     }
     
@@ -49,6 +49,8 @@ extension Playlist {
         let playlist = Playlist(id: formData.id, name: formData.genre, genre: formData.genre, details: formData.details, coverImageURL: URL(string: formData.coverImageURL))
         context.insert(playlist)
     }
+    
+    //Need this for Form preview
     static let previewData = [
         Playlist(name: "playlist1", genre: "hip hop", details: "vintage", coverImageURL: URL(string:"https://education-jrp.s3.amazonaws.com/BookImages/Book-WolfHall.jpg")!)
     ]

@@ -11,69 +11,46 @@ import UIKit
 import SwiftData
 
 struct PlaylistDetail: View {
-    @State private var descriptionText: String = ""
-    var playlist: Playlist
-    @State private var playlistImage: UIImage?
+    @Bindable var playlist: Playlist
     
     var body: some View {
         VStack {
-            // Playlist Cover Photo
-            if let playlistImage = playlistImage {
-                Image(uiImage: playlistImage)
-                    .resizable()
-                    .aspectRatio(contentMode: .fit)
-                    .frame(height: 200)
-                    .padding()
-            }
+
+            Artwork(type: .song, url: playlist.coverImageURL,
+                    height: 200)
             
             Text(playlist.name)
-                .font(.title)
-                .padding()
-            Text("Genre: \(playlist.genre)")
-                .font(.headline)
-                .padding()
+                .font(.largeTitle)
+            Text(playlist.genre)
+                .font(.subheadline)
+                .italic()
+            VStack(alignment: .leading) {
+                Text("About")
+                    .font(.title2)
+                    .fontWeight(.bold)
+                    
+                TextEditor(text: $playlist.details)
+                    .padding()
+                    .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
+                    .border(Color.black)
+            }
             
-            // Description Textbox
-            Text("Description")
-                .font(.title)
-                .padding()
-            TextEditor(text: $descriptionText)
-                .padding()
-                .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
             
-            // Song List
             NavigationView {
-                Text("Songs will go here")
-//                List(playlist.songs) { song in
-//                    NavigationLink(destination: SongDetail(descriptionText: $descriptionText, song: song, playlists: [])) {
-//                        Text(song.name)
-//                    }
-//                }
-                .navigationBarTitle(playlist.name)
+
+                List(playlist.songs) { song in
+                    NavigationLink(destination: SongDetail(song: song)) {
+                        Text(song.name)
+                    }
+                }
+                .navigationBarTitle("Songs")
             }
             
             Spacer()
         }
-        .onAppear {
-            fetchPlaylistImage()
-        }
+
     }
     
-    func fetchPlaylistImage() {
-        
-        guard let url = playlist.coverImageURL else { return }
-        
-        URLSession.shared.dataTask(with: url) { data, response, error in
-            guard let data = data, error == nil else {
-                // Handle error
-                return
-            }
-            
-            DispatchQueue.main.async {
-                playlistImage = UIImage(data: data)
-            }
-        }.resume()
-    }
 }
 
 #Preview {
