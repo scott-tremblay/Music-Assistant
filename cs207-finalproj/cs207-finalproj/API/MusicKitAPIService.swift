@@ -55,12 +55,13 @@ struct MusicKitAPIService: APIClient {
         return try await request.response()
     }
     
-//    func fetchRecommendation() async throws -> MusicPersonalRecommendationsResponse {
-//        var request = MusicPersonalRecommendationsRequest()
-//        
-//        request.limit = 10
-//        return try await request.response()
-//    }
+    func fetchTopChart() async throws -> MusicCatalogChartsResponse {
+        var request = MusicCatalogChartsRequest(kinds: [.dailyGlobalTop, .cityTop, .mostPlayed], types: [MusicKit.Song.self])
+        
+        request.limit = 10
+        return try await request.response()
+    }
     
 }
+
 
