@@ -34,6 +34,7 @@
 		113978D62BBC9971003639B7 /* Artwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113978D52BBC9971003639B7 /* Artwork.swift */; };
 		113978DA2BBDF0A9003639B7 /* LibraryLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113978D92BBDF0A9003639B7 /* LibraryLoader.swift */; };
 		113978E02BCF52B2003639B7 /* SongList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113978DF2BCF52B2003639B7 /* SongList.swift */; };
+		113978ED2BD06B7E003639B7 /* SongRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113978EC2BD06B7E003639B7 /* SongRow.swift */; };
 		1823EEF62BC70A9200CDCC29 /* PlaylistList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1823EEF52BC70A9200CDCC29 /* PlaylistList.swift */; };
 /* End PBXBuildFile section */
 
@@ -66,6 +67,7 @@
 		113978D52BBC9971003639B7 /* Artwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Artwork.swift; sourceTree = "<group>"; };
 		113978D92BBDF0A9003639B7 /* LibraryLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryLoader.swift; sourceTree = "<group>"; };
 		113978DF2BCF52B2003639B7 /* SongList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongList.swift; sourceTree = "<group>"; };
+		113978EC2BD06B7E003639B7 /* SongRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongRow.swift; sourceTree = "<group>"; };
 		1823EEF52BC70A9200CDCC29 /* PlaylistList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaylistList.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -112,6 +114,7 @@
 				0FD31F4D2BB37441001EF16C /* Recommended.swift */,
 				1823EEF52BC70A9200CDCC29 /* PlaylistList.swift */,
 				113978DF2BCF52B2003639B7 /* SongList.swift */,
+				113978EC2BD06B7E003639B7 /* SongRow.swift */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -284,6 +287,7 @@
 				0FD31F372BB372BC001EF16C /* TextFieldWithLabel.swift in Sources */,
 				0FD31F522BB3800B001EF16C /* PreviewContainer.swift in Sources */,
 				0FD31F4C2BB3742F001EF16C /* Explore.swift in Sources */,
+				113978ED2BD06B7E003639B7 /* SongRow.swift in Sources */,
 				0FD31F482BB373FC001EF16C /* PlaylistAdd.swift in Sources */,
 				0FD31F4A2BB37412001EF16C /* Favorites.swift in Sources */,
 				0FD31F3B2BB37343001EF16C /* Playlist.swift in Sources */,

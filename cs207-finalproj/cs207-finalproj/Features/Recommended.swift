@@ -21,7 +21,6 @@ struct Recommended: View {
             
             Text("Recommended")
                 .font(.title)
-            Text(alreadyAddedSongs.count.description)
             
             Spacer()
             
@@ -78,7 +77,7 @@ struct RecentlyPlayedView: View {
         
         List(recentlyPlayedSongs.items) {song in
             
-            SongRow(alreadyAdded: alreadyAdded(song: song, songs: alreadyAddedSongs), song: song)
+            SongRow(alreadyAdded: isAlreadyAdded(song: song, songs: alreadyAddedSongs), song: song)
         }
     }
 }
@@ -88,7 +87,7 @@ struct RememberTheseView: View {
     var alreadyAddedSongs: [Song]
     
     var rememberTheseSongs: [MusicKit.Song] {
-        GetFiveRandomSongsFromLibrary(randomSongsResponse: randomSongs)
+        getFiveRandomSongsFromLibrary(randomSongsResponse: randomSongs)
     }
     
     var body: some View {
@@ -97,54 +96,13 @@ struct RememberTheseView: View {
             .fontWeight(.bold)
         
         List(rememberTheseSongs) {song in
-            SongRow(alreadyAdded: alreadyAdded(song: song, songs: alreadyAddedSongs), song: song)
-        }
-    }
-}
-
-struct SongRow: View {
-    @Environment(\.modelContext) private var modelContext
-    @State var alreadyAdded: Bool
-    var song: MusicKit.Song
-    
-    var body: some View {
-        HStack {
-            
-            Artwork(type: .song,
-                    url: song.artwork?.url(width: 25, height: 25))
-             
-            VStack(alignment: .leading) {
-                Text(song.title)
-                    .font(.title)
-                Text(song.artistName)
-                    .font(.footnote)
-            }
-            .padding()
-            
-            Spacer()
-
-            Button(action: {
-                if !alreadyAdded {
-                    Song.create(song: song, context: modelContext)
-                    
-                    alreadyAdded.toggle()
-                    
-                }
-            }) {
-                HStack {
-                    Image(systemName: !alreadyAdded
-                          ? "plus" :
-                            "checkmark.circle.fill")
-                    .foregroundColor(Color.blue)
-                }
-            }
+            SongRow(alreadyAdded: isAlreadyAdded(song: song, songs: alreadyAddedSongs), song: song)
         }
     }
 }
 
 
-
-func GetFiveRandomSongsFromLibrary(randomSongsResponse: MusicLibrarySearchResponse) -> [MusicKit.Song] {
+func getFiveRandomSongsFromLibrary(randomSongsResponse: MusicLibrarySearchResponse) -> [MusicKit.Song] {
     var randomSongs: [MusicKit.Song] = []
     
     while randomSongs.count < 5 {
@@ -156,7 +114,7 @@ func GetFiveRandomSongsFromLibrary(randomSongsResponse: MusicLibrarySearchRespon
     return randomSongs
 }
 
-func alreadyAdded(song: MusicKit.Song, songs: [Song]) -> Bool {
+func isAlreadyAdded(song: MusicKit.Song, songs: [Song]) -> Bool {
     for addedSong in songs {
         
         if addedSong.name == song.title && addedSong.artist == song.artistName {

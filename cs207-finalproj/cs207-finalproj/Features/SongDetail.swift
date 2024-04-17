@@ -26,6 +26,10 @@ struct SongDetail: View {
                 .font(.subheadline)
                 .italic()
             
+            if let genre = song.genre {
+                Text(genre)
+            }
+            
             VStack(alignment: .leading) {
                 Text("About")
                     .font(.title2)

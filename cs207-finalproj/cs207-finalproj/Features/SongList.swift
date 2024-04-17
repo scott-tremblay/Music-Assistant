@@ -30,6 +30,13 @@ struct SongList: View {
                     }
                 }
             }
+            .swipeActions(edge: .trailing) {
+                Button(role: .destructive) {
+                    modelContext.delete(song)
+                } label: {
+                    Label("Delete", systemImage: "trash")
+                }
+            }
         }
         .onAppear {
             if songs.isEmpty {

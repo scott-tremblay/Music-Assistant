@@ -37,11 +37,15 @@ struct PlaylistDetail: View {
             
             
             NavigationView {
-
-                List(playlist.songs) { song in
-                    NavigationLink(destination: SongDetail(song: song)) {
-                        Text(song.name)
+                List {
+                    ForEach(playlist.songs) { song in
+                        NavigationLink(destination: SongDetail(song: song)) {
+                            Text(song.name)
+                        }
                     }
+                    .onDelete(perform: { indexSet in
+                        playlist.songs.remove(atOffsets: indexSet)
+                    })
                 }
                 .navigationBarTitle("Songs")
             }

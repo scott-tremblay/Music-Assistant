@@ -106,7 +106,7 @@ struct SearchDisplay: View {
             .padding()
         
         List(searchedSongs) {song in
-            SongRow(alreadyAdded: alreadyAdded(song: song, songs: alreadyAddedSongs), song: song)
+            SongRow(alreadyAdded: isAlreadyAdded(song: song, songs: alreadyAddedSongs), song: song)
             
         }
     }

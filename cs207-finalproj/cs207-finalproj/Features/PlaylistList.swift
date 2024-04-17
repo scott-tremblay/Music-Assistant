@@ -32,6 +32,13 @@ struct PlaylistList: View {
                     }
                 }
             }
+            .swipeActions(edge: .trailing) {
+                Button(role: .destructive) {
+                    modelContext.delete(playlist)
+                } label: {
+                    Label("Delete", systemImage: "trash")
+                }
+            }
         }
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
