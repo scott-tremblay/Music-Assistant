@@ -9,65 +9,80 @@ import SwiftUI
 import SwiftData
 
 
-
 struct PlaylistAdd: View {
-   //THIS PLAYLISTS VARIABLE HAS ERROR BUT JUST SO I CAN BUILD REST 
-    var playlists: [Playlist] = [Playlist(name: "test", genre: "Rock")]
-    @State private var newPlaylistName: String = ""
     @Environment(\.managedObjectContext) private var viewContext
-
+    @Binding var song: Song
+    @Query(sort: \Playlist.name) var playlists: [Playlist]
+    @State var selectedPlaylists: [Playlist] = []
+    
     var body: some View {
-        NavigationView {
-            VStack(alignment: .leading) {
-                Text("Add to Playlist")
-                    .font(.title)
-                    .padding(.top)
-
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 16) {
-                        ForEach(Array(playlists), id: \.self) { playlist in
-                            Button(action: {
-                                // Add song to playlist
-                            }) {
-                                Text(playlist.name ?? "")
-                                    .font(.body)
-                            }
-                        }
-                    }
-                    .padding()
-                }
-
-                Spacer()
-
-                Button(action: {
-                    createNewPlaylist()
-                }) {
-                    Text("New Playlist")
-                        .font(.title2)
-                        .foregroundColor(.white)
-                        .padding()
-                        .frame(maxWidth: .infinity)
-                        .background(Color.blue)
-                        .cornerRadius(8)
-                }
-                .padding()
+        Form {
+            
+            Button("Save Changes") {
+                addToPlaylists(playlists: selectedPlaylists)
+                selectedPlaylists.removeAll()
             }
-            .padding()
-            .navigationBarTitle("", displayMode: .inline)
+            
+            let filteredPlaylists = filteredPlaylists(playlists: playlists)
+            
+            List(filteredPlaylists) {playlist in
+                HStack {
+                    Artwork(type: .song, url: playlist.coverImageURL)
+                    
+                    VStack(alignment: .leading) {
+                        
+                        Text(playlist.name)
+                            .font(.headline)
+                        Text(playlist.genre)
+                            .font(.subheadline)
+                        
+                    }
+                    
+                    Spacer()
+                    
+                    Button(action: {
+                        if !selectedPlaylists.contains(playlist) {
+                            selectedPlaylists.append(playlist)
+                        }
+                        else {
+                            selectedPlaylists = selectedPlaylists.filter {$0 != playlist}
+                        }
+                    }) {
+                        HStack {
+                            Text("Added")
+                            Image(systemName: selectedPlaylists.contains(playlist)
+                                  ? "checkmark.circle.fill" :
+                                    "circle")
+                            .foregroundColor(Color.blue)
+                        }
+                        
+                        
+                    }
+                    
+                }
+            }
+            
+        }
+    }
+    
+    func filteredPlaylists(playlists: [Playlist]) -> [Playlist] {
+        playlists.filter { playlist in
+            !song.playlists.contains(where: { $0 === playlist })
+        }
+    }
+    
+    
+    func addToPlaylists(playlists: [Playlist]) {
+        for playlist in playlists {
+            song.playlists.append(playlist)
         }
     }
 
-    private func createNewPlaylist() {
-        let newPlaylist = Playlist(name: newPlaylistName, genre: "", details: nil, coverImageURL: nil)
- //       viewContext.insert(newPlaylist)
-        do {
-            try viewContext.save()
-        } catch {
-            // Handle error
-        }
-    }
 }
 
 #Preview {
-    PlaylistAdd()
+    let previewContainer = ModelData.preview
+    let data = Binding.constant(Song.previewData[0])
+    return PlaylistAdd(song: data)
+        .modelContainer(previewContainer)
 }

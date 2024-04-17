@@ -46,7 +46,7 @@ extension Playlist {
     }
     
     static func create(from formData: FormData, context: ModelContext) {
-        let playlist = Playlist(id: formData.id, name: formData.genre, genre: formData.genre, details: formData.details, coverImageURL: URL(string: formData.coverImageURL))
+        let playlist = Playlist(id: formData.id, name: formData.name, genre: formData.genre, details: formData.details, coverImageURL: URL(string: formData.coverImageURL))
         context.insert(playlist)
     }
     

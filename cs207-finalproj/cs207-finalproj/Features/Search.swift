@@ -7,8 +7,10 @@
 
 import SwiftUI
 import MusicKit
+import SwiftData
 
 struct Search: View {
+    @Query(sort: \Song.name) var alreadyAddedSongs: [Song]
     @State private var searchText: String = ""
     @State private var searchType: SearchType = .catalog
     let searchLoader = SongLoader()
@@ -70,7 +72,8 @@ struct Search: View {
                     Text("Error \(error.localizedDescription)")
                 case .success(let searchedSongs):
                     SearchDisplay(searchedSongs: searchedSongs.songs,
-                                  searchText: searchText)
+                                  searchText: searchText,
+                    alreadyAddedSongs: alreadyAddedSongs)
                 }
             case .library:
                 switch libraryLoader.state {
@@ -82,7 +85,8 @@ struct Search: View {
                     Text("Error \(error.localizedDescription)")
                 case .success(let searchedSongs):
                     SearchDisplay(searchedSongs: searchedSongs.songs,
-                                  searchText: searchText)
+                                  searchText: searchText,
+                                  alreadyAddedSongs: alreadyAddedSongs)
                 }
             }
             
@@ -95,26 +99,15 @@ struct Search: View {
 struct SearchDisplay: View {
     let searchedSongs: MusicItemCollection<MusicKit.Song>
     let searchText: String
+    var alreadyAddedSongs: [Song]
     
     var body: some View {
         Text("Search results for: \(searchText)")
             .padding()
         
         List(searchedSongs) {song in
-            HStack {
-                
-                Artwork(type: .song,
-                        url: song.artwork?.url(width: 50, height: 50),
-                        width: 50, height: 50)
-                 
-                VStack(alignment: .leading) {
-                    Text(song.title)
-                        .font(.title)
-                    Text(song.artistName)
-                        .font(.footnote)
-                }
-                .padding()
-            }
+            SongRow(alreadyAdded: alreadyAdded(song: song, songs: alreadyAddedSongs), song: song)
+            
         }
     }
 }

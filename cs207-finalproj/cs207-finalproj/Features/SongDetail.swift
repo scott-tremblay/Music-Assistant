@@ -11,7 +11,8 @@ import SwiftData
 
 
 struct SongDetail: View {
-    @Bindable var song: Song
+    @State var song: Song
+    @State private var isPresentingAddToPlaylistForm: Bool = false
     
     var body: some View {
         VStack {
@@ -36,19 +37,43 @@ struct SongDetail: View {
                     .border(Color.black)
             }
             
-            VStack(alignment: .leading) {
                 
                 NavigationView {
                     List(song.playlists) {playlist in
                         NavigationLink(destination: PlaylistDetail(playlist: playlist)) {
-                            Text(playlist.name)
+                            HStack {
+                                Artwork(type: .song, url: playlist.coverImageURL)
+                                
+                                VStack(alignment: .leading) {
+                                    Text(playlist.name)
+                                    Text(playlist.genre)
+                                }
+                            }
                         }
                     }
                     .navigationBarTitle("Playlists")
                 }
-                
-            }
             
+        }
+        .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button("Add to Playlist") {
+                    isPresentingAddToPlaylistForm.toggle()
+                }
+            }
+        }
+        .sheet(isPresented: $isPresentingAddToPlaylistForm) {
+            NavigationStack {
+                PlaylistAdd(song: $song)
+                    .toolbar {
+                        ToolbarItem(placement: .navigationBarTrailing) {
+                            Button("Close") {
+                                isPresentingAddToPlaylistForm.toggle()
+                            }
+                        }
+                    }
+                    .navigationTitle("Add to Playlists")
+            }
         }
         
     }

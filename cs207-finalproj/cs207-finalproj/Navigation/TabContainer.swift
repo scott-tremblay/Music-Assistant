@@ -11,14 +11,14 @@ struct TabContainer: View {
                     Explore()
                 }
                 .tabItem {
-                    Label("Explore", systemImage: "magnifyingglass")
+                    Label("Explore", systemImage: "flame")
                 }
                 
                 NavigationStack {
                     Recommended()
                 }
                 .tabItem {
-                    Label("Recommended", systemImage: "magnifyingglass")
+                    Label("Recommended", systemImage: "star")
                 }
                 
                 NavigationStack {
@@ -29,10 +29,17 @@ struct TabContainer: View {
                 }
                 
                 NavigationStack {
+                    SongList()
+                }
+                .tabItem {
+                    Label("Songs", systemImage: "note")
+                }
+                
+                NavigationStack {
                     Favorites()
                 }
                 .tabItem {
-                    Label("Favorites", systemImage: "magnifyingglass")
+                    Label("Favorites", systemImage: "")
                 }
                 
                 NavigationStack {
