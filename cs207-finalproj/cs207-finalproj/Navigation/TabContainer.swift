@@ -22,24 +22,17 @@ struct TabContainer: View {
                 }
                 
                 NavigationStack {
-                    PlaylistList()
+                    LibraryContainer()
                 }
                 .tabItem {
-                    Label("Playlists", systemImage: "book")
-                }
-                
-                NavigationStack {
-                    SongList()
-                }
-                .tabItem {
-                    Label("Songs", systemImage: "note")
+                    Label("Library", systemImage: "book")
                 }
                 
                 NavigationStack {
                     Favorites()
                 }
                 .tabItem {
-                    Label("Favorites", systemImage: "")
+                    Label("Analytics", systemImage: "note")
                 }
                 
                 NavigationStack {

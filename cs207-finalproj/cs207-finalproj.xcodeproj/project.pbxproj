@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0F0FB5D42BD2DADA00336777 /* LibraryContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F0FB5D32BD2DADA00336777 /* LibraryContainer.swift */; };
 		0F2A66042BBCD04D00D1C572 /* ModelData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F2A66032BBCD04D00D1C572 /* ModelData.swift */; };
 		0F2A66072BD085C200D1C572 /* TopChartLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F2A66062BD085C200D1C572 /* TopChartLoader.swift */; };
 		0FD31F372BB372BC001EF16C /* TextFieldWithLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD31F362BB372BC001EF16C /* TextFieldWithLabel.swift */; };
@@ -40,6 +41,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0F0FB5D32BD2DADA00336777 /* LibraryContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryContainer.swift; sourceTree = "<group>"; };
 		0F2A66032BBCD04D00D1C572 /* ModelData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelData.swift; sourceTree = "<group>"; };
 		0F2A66062BD085C200D1C572 /* TopChartLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopChartLoader.swift; sourceTree = "<group>"; };
 		0FD31F362BB372BC001EF16C /* TextFieldWithLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextFieldWithLabel.swift; sourceTree = "<group>"; };
@@ -117,6 +119,7 @@
 				1823EEF52BC70A9200CDCC29 /* PlaylistList.swift */,
 				113978DF2BCF52B2003639B7 /* SongList.swift */,
 				113978EC2BD06B7E003639B7 /* SongRow.swift */,
+				0F0FB5D32BD2DADA00336777 /* LibraryContainer.swift */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -276,6 +279,7 @@
 				113978C72BB49427003639B7 /* APIClient.swift in Sources */,
 				113978E02BCF52B2003639B7 /* SongList.swift in Sources */,
 				0F2A66042BBCD04D00D1C572 /* ModelData.swift in Sources */,
+				0F0FB5D42BD2DADA00336777 /* LibraryContainer.swift in Sources */,
 				0FD31F392BB37338001EF16C /* Song.swift in Sources */,
 				0FD31F3D2BB37361001EF16C /* SongDetail.swift in Sources */,
 				0F2A66072BD085C200D1C572 /* TopChartLoader.swift in Sources */,
