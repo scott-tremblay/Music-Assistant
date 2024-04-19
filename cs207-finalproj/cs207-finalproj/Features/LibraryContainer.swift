@@ -26,7 +26,9 @@ struct LibraryContainer: View {
 }
 
 #Preview {
-  NavigationStack {
-      LibraryContainer()
-  }
+    return NavigationStack {
+        LibraryContainer()
+            .modelContainer (ModelData.preview)
+    }
 }
+

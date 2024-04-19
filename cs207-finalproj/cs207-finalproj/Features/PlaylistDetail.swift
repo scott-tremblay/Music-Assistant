@@ -21,6 +21,7 @@ struct PlaylistDetail: View {
             
             Text(playlist.name)
                 .font(.largeTitle)
+                .bold()
             Text(playlist.genre)
                 .font(.subheadline)
                 .italic()
@@ -52,6 +53,7 @@ struct PlaylistDetail: View {
             
             Spacer()
         }
+        .padding()
 
     }
     

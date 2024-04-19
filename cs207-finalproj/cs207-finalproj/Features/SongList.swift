@@ -14,6 +14,9 @@ struct SongList: View {
     @Query(sort: \Song.name) var songs: [Song]
     
     var body: some View {
+        Text("Your Songs")
+            .bold()
+            .font(.system(size: 30))
         List(songs) {song in
             HStack {
                 Artwork(type: .song, url: song.albumURL, width: 5, height: 5)

@@ -16,6 +16,9 @@ struct PlaylistList: View {
     @State private var newPlaylistFormData = Playlist.FormData()
     
     var body: some View {
+        Text("Your Playlists")
+            .bold()
+            .font(.system(size: 30))
         List(playlists) {playlist in
             HStack {
                 Artwork(type: .song, url: playlist.coverImageURL)

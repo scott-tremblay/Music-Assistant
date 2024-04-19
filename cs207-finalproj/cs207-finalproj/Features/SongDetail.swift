@@ -22,6 +22,7 @@ struct SongDetail: View {
             
             Text(song.name)
                 .font(.largeTitle)
+                .bold()
             Text(song.artist)
                 .font(.subheadline)
                 .italic()
@@ -59,6 +60,7 @@ struct SongDetail: View {
                 }
             
         }
+        .padding()
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button("Add to Playlist") {

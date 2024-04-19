@@ -32,7 +32,7 @@ struct TabContainer: View {
                     Favorites()
                 }
                 .tabItem {
-                    Label("Analytics", systemImage: "note")
+                    Label("Analytics", systemImage:  "chart.bar.fill")
                 }
                 
                 NavigationStack {
