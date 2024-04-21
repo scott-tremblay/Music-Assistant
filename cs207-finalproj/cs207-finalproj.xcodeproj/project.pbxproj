@@ -19,7 +19,6 @@
 		0FD31F442BB373CD001EF16C /* PlaylistForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD31F432BB373CD001EF16C /* PlaylistForm.swift */; };
 		0FD31F462BB373E1001EF16C /* TabContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD31F452BB373E1001EF16C /* TabContainer.swift */; };
 		0FD31F482BB373FC001EF16C /* PlaylistAdd.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD31F472BB373FC001EF16C /* PlaylistAdd.swift */; };
-		0FD31F4A2BB37412001EF16C /* Favorites.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD31F492BB37412001EF16C /* Favorites.swift */; };
 		0FD31F4C2BB3742F001EF16C /* Explore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD31F4B2BB3742F001EF16C /* Explore.swift */; };
 		0FD31F4E2BB37441001EF16C /* Recommended.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD31F4D2BB37441001EF16C /* Recommended.swift */; };
 		0FD31F522BB3800B001EF16C /* PreviewContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD31F512BB3800B001EF16C /* PreviewContainer.swift */; };
@@ -37,6 +36,7 @@
 		113978DA2BBDF0A9003639B7 /* LibraryLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113978D92BBDF0A9003639B7 /* LibraryLoader.swift */; };
 		113978E02BCF52B2003639B7 /* SongList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113978DF2BCF52B2003639B7 /* SongList.swift */; };
 		113978ED2BD06B7E003639B7 /* SongRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113978EC2BD06B7E003639B7 /* SongRow.swift */; };
+		11B46FA12BD5CBDE00E038EE /* Analytics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B46FA02BD5CBDE00E038EE /* Analytics.swift */; };
 		1823EEF62BC70A9200CDCC29 /* PlaylistList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1823EEF52BC70A9200CDCC29 /* PlaylistList.swift */; };
 /* End PBXBuildFile section */
 
@@ -53,7 +53,6 @@
 		0FD31F432BB373CD001EF16C /* PlaylistForm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaylistForm.swift; sourceTree = "<group>"; };
 		0FD31F452BB373E1001EF16C /* TabContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabContainer.swift; sourceTree = "<group>"; };
 		0FD31F472BB373FC001EF16C /* PlaylistAdd.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaylistAdd.swift; sourceTree = "<group>"; };
-		0FD31F492BB37412001EF16C /* Favorites.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Favorites.swift; sourceTree = "<group>"; };
 		0FD31F4B2BB3742F001EF16C /* Explore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Explore.swift; sourceTree = "<group>"; };
 		0FD31F4D2BB37441001EF16C /* Recommended.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Recommended.swift; sourceTree = "<group>"; };
 		0FD31F512BB3800B001EF16C /* PreviewContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewContainer.swift; sourceTree = "<group>"; };
@@ -72,6 +71,7 @@
 		113978D92BBDF0A9003639B7 /* LibraryLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryLoader.swift; sourceTree = "<group>"; };
 		113978DF2BCF52B2003639B7 /* SongList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongList.swift; sourceTree = "<group>"; };
 		113978EC2BD06B7E003639B7 /* SongRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongRow.swift; sourceTree = "<group>"; };
+		11B46FA02BD5CBDE00E038EE /* Analytics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Analytics.swift; sourceTree = "<group>"; };
 		1823EEF52BC70A9200CDCC29 /* PlaylistList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaylistList.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -113,13 +113,13 @@
 				0FD31F412BB373B2001EF16C /* Search.swift */,
 				0FD31F432BB373CD001EF16C /* PlaylistForm.swift */,
 				0FD31F472BB373FC001EF16C /* PlaylistAdd.swift */,
-				0FD31F492BB37412001EF16C /* Favorites.swift */,
 				0FD31F4B2BB3742F001EF16C /* Explore.swift */,
 				0FD31F4D2BB37441001EF16C /* Recommended.swift */,
 				1823EEF52BC70A9200CDCC29 /* PlaylistList.swift */,
 				113978DF2BCF52B2003639B7 /* SongList.swift */,
 				113978EC2BD06B7E003639B7 /* SongRow.swift */,
 				0F0FB5D32BD2DADA00336777 /* LibraryContainer.swift */,
+				11B46FA02BD5CBDE00E038EE /* Analytics.swift */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -283,6 +283,7 @@
 				0FD31F392BB37338001EF16C /* Song.swift in Sources */,
 				0FD31F3D2BB37361001EF16C /* SongDetail.swift in Sources */,
 				0F2A66072BD085C200D1C572 /* TopChartLoader.swift in Sources */,
+				11B46FA12BD5CBDE00E038EE /* Analytics.swift in Sources */,
 				1823EEF62BC70A9200CDCC29 /* PlaylistList.swift in Sources */,
 				113978A32BADC764003639B7 /* cs207_finalprojApp.swift in Sources */,
 				0FD31F462BB373E1001EF16C /* TabContainer.swift in Sources */,
@@ -297,7 +298,6 @@
 				0FD31F4C2BB3742F001EF16C /* Explore.swift in Sources */,
 				113978ED2BD06B7E003639B7 /* SongRow.swift in Sources */,
 				0FD31F482BB373FC001EF16C /* PlaylistAdd.swift in Sources */,
-				0FD31F4A2BB37412001EF16C /* Favorites.swift in Sources */,
 				0FD31F3B2BB37343001EF16C /* Playlist.swift in Sources */,
 				113978DA2BBDF0A9003639B7 /* LibraryLoader.swift in Sources */,
 				0FD31F442BB373CD001EF16C /* PlaylistForm.swift in Sources */,

@@ -62,6 +62,36 @@ struct MusicKitAPIService: APIClient {
         return try await request.response()
     }
     
+    func fetchFilteredLibrarySong(artistName: String, sortProperty: Analytics.SortProperty) async throws -> MusicLibraryResponse<MusicKit.Song> {
+            var request = MusicLibraryRequest<MusicKit.Song>()
+            
+            request.filter(matching: \LibrarySongFilter.artistName, contains: artistName)
+            
+            switch sortProperty {
+            case .playCount:
+                request.sort(by: \LibrarySongSortProperties.playCount, ascending: false)
+            case .dateAdded:
+                request.sort(by: \LibrarySongSortProperties.libraryAddedDate, ascending: false)
+            case .lastPlayed:
+                request.sort(by: \LibrarySongSortProperties.lastPlayedDate, ascending: false)
+            default:
+                break
+            }
+            
+            return try await request.response()
+        }
+        
+        func fetchFilteredLibraryAlbum(artistName: String) async throws -> MusicLibraryResponse<MusicKit.Album> {
+            var request = MusicLibraryRequest<MusicKit.Album>()
+            
+            request.filter(matching: \LibraryAlbumFilter.artistName, contains: artistName)
+            
+            request.sort(by: \LibraryAlbumSortProperties.releaseDate, ascending: false)
+            
+            return try await request.response()
+        }
+
+    
 }
 
 

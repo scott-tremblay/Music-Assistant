@@ -29,7 +29,7 @@ struct TabContainer: View {
                 }
                 
                 NavigationStack {
-                    Favorites()
+                    Analytics()
                 }
                 .tabItem {
                     Label("Analytics", systemImage:  "chart.bar.fill")

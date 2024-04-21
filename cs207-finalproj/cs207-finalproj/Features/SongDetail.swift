@@ -40,6 +40,7 @@ struct SongDetail: View {
                     .padding()
                     .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
                     .border(Color.black)
+                    .cornerRadius(3.0)
             }
             
                 

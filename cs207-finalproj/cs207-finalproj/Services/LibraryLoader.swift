@@ -46,3 +46,55 @@ class LibraryLoader {
     }
     
 }
+
+@Observable
+class FilteredLibrarySongLoader {
+    let apiClient = MusicKitAPIService()
+    private(set) var state: LoadingState = .idle
+    
+    enum LoadingState {
+        case idle
+        case loading
+        case success(data: MusicLibraryResponse<MusicKit.Song>)
+        case failed(error: Error)
+    }
+    
+    @MainActor
+    func loadFilteredSongsFromLibrary(artistName: String, sortProperty: Analytics.SortProperty) async {
+        self.state = .loading
+        do {
+            let songs = try await apiClient.fetchFilteredLibrarySong(artistName: artistName, sortProperty: sortProperty)
+            self.state = .success(data: songs)
+        } catch {
+            self.state = .failed(error: error)
+        }
+    }
+}
+
+
+
+@Observable
+class FilteredLibraryAlbumLoader {
+    let apiClient = MusicKitAPIService()
+    private(set) var state: LoadingState = .idle
+    
+    enum LoadingState {
+        case idle
+        case loading
+        case success(data: MusicLibraryResponse<MusicKit.Album>)
+        case failed(error: Error)
+    }
+    
+    @MainActor
+    func loadFilteredAlbumsFromLibrary(artistName: String) async {
+        self.state = .loading
+        do {
+            let albums = try await apiClient.fetchFilteredLibraryAlbum(artistName: artistName)
+            self.state = .success(data: albums)
+        } catch {
+            self.state = .failed(error: error)
+        }
+    }
+}
+
+

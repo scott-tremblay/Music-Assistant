@@ -28,7 +28,7 @@ struct Artwork: View {
                     ProgressView()
                 }
                 else {
-                    Image(systemName: "film.fill")
+                    Image(systemName: "music.note")
                 }
             })
             .frame(width: width, height: height, alignment: .center)
@@ -45,7 +45,7 @@ struct Artwork: View {
                     ProgressView()
                 }
                 else {
-                    Image(systemName: "film.fill")
+                    Image(systemName: "music.note")
                 }
             })
             .frame(width: width, height: height, alignment: .center)

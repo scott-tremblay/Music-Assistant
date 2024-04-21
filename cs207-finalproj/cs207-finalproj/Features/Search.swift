@@ -28,6 +28,17 @@ struct Search: View {
                 }
             }
             .pickerStyle(.segmented)
+            .onChange(of: searchType) {
+                            Task {
+                                switch searchType {
+                                case .catalog:
+                                    await searchLoader.loadSong(name: searchText)
+                                case .library:
+                                    await libraryLoader.loadSongFromLibrary(name: searchText)
+                                }
+                            }
+                        }
+
             
             
             HStack {
